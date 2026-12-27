@@ -11,7 +11,7 @@
 **DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO**
 Instagram [@polaris.sound.lab](https://www.instagram.com/polaris.sound.lab/) · YouTube [PolarisSoundLab](https://www.youtube.com/PolarisSoundLab)
 
-[▶ **The film (88 s)**](https://cdn.jsdelivr.net/gh/drophlex/DFD-ACID-ENGINE-2-VIBE@main/docs/video/DFD-ACID-ENGINE-2-VIBE.mp4) · [⤓ **Download**](https://github.com/drophlex/DFD-ACID-ENGINE-2-VIBE/releases/latest) · [📘 **Manual EN**](manual/DFD-ACID-ENGINE-2-Vibe-Manual-EN.pdf) · [**ES**](manual/DFD-ACID-ENGINE-2-Vibe-Manual-ES.pdf)
+[▶ **The film (1:42)**](https://cdn.jsdelivr.net/gh/drophlex/DFD-ACID-ENGINE-2-VIBE@main/docs/video/DFD-ACID-ENGINE-2-VIBE.mp4) · [⤓ **Download**](https://github.com/drophlex/DFD-ACID-ENGINE-2-VIBE/releases/latest) · [📘 **Manual EN**](manual/DFD-ACID-ENGINE-2-Vibe-Manual-EN.pdf) · [**ES**](manual/DFD-ACID-ENGINE-2-Vibe-Manual-ES.pdf)
 
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-FF3D00?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20DFD%20ACID%20ENGINE%202&currency_code=MXN&no_shipping=1)
 
