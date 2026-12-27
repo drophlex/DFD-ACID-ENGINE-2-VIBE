@@ -4,6 +4,8 @@
 
 *[Español abajo](#español)*
 
+[![The film: tap to watch it with sound](docs/images/film.gif)](https://github.com/drophlex/DFD-ACID-ENGINE-2-VIBE/blob/main/docs/video/DFD-ACID-ENGINE-2-VIBE.mp4)
+
 ![The stage: the planet, both lines, the styles](docs/images/stage.png)
 
 **DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO**
