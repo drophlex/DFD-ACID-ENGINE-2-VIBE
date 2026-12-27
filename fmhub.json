@@ -1,0 +1,10 @@
+{
+ "what": "Two mono synths whose lines answer each other: press ANSWER and voice B plays where voice A is silent. Every note is an asteroid that hits a planet right on the beat. 10 styles, 24 sounds, patterns and song. Your track through IN 1, MIDI and CV out. Everything works from the knobs.",
+ "author": "Polaris Sound Lab",
+ "kinds": ["synth", "groove"],
+ "cheat": "https://github.com/drophlex/DFD-ACID-ENGINE-2-VIBE/blob/main/manual/DFD-ACID-ENGINE-2-Vibe-Manual-EN.pdf",
+ "image": "docs/images/fmhub-card.png",
+ "color": "#FF3D00",
+ "video": "https://raw.githubusercontent.com/drophlex/DFD-ACID-ENGINE-2-VIBE/main/docs/video/DFD-ACID-ENGINE-2-VIBE.mp4",
+ "sounds": "own: tests/guitar.wav is a plucked-string test signal we synthesized; the Vibe itself carries no samples"
+}

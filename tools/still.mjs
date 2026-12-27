@@ -1,0 +1,8 @@
+// still.mjs – runs the Vibe and writes pictures (display 480 x 320, stage 960 x 540) as raw RGB frames: node tools/still.mjs x.wasm out t1 t2 ...
+import fs from 'fs'; const [, , file, out, ...ts] = process.argv; const files = new Map(); let I;
+I = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(file)), { env: { vibe_host_log() {}, vibe_host_request() {}, vibe_host_store(op, np, nl, dp, len) { const m = I.exports.memory.buffer, n = Buffer.from(m, np, nl).toString(), f = files.get(n); if (op === 0) { if (!f) return -1; const k = Math.min(len, f.length); new Uint8Array(m, dp, k).set(f.subarray(0, k)); return k; } if (op === 1) { files.set(n, Buffer.from(new Uint8Array(m, dp, len))); return 0; } if (op === 2) return f ? f.length : -1; return -1; } } });
+const e = I.exports; e.vibe_wasm_init(48000); e.vibe_wasm_event(3, 23, 1, 0, 0); e.vibe_wasm_event(3, 23, 0, 0, 0);
+const want = ts.map(Number); let b = 0;
+const ev = process.env.EV ? JSON.parse(process.env.EV) : [];
+const rgb = (p, n) => { const s = new Uint16Array(e.memory.buffer, p, n), o = Buffer.alloc(n * 3); for (let i = 0; i < n; i++) { const v = s[i]; o[i * 3] = (v >> 11) * 255 / 31; o[i * 3 + 1] = (v >> 5 & 63) * 255 / 63; o[i * 3 + 2] = (v & 31) * 255 / 31; } return o; };
+while (want.length) { const t = b * 128 / 48000; while (ev.length && ev[0][0] <= t) { const x = ev.shift(); e.vibe_wasm_event(x[1], x[2], x[3], x[4], x[5] || 0); } e.vibe_wasm_audio(128, 0); if (b % 12 === 0) { const d = e.vibe_wasm_draw(), s = e.vibe_wasm_stage_draw(); if (t >= want[0]) { const k = want.shift(); fs.writeFileSync(`${out}/d_${k}.rgb`, rgb(d, 480 * 320)); fs.writeFileSync(`${out}/s_${k}.rgb`, rgb(s, 960 * 540)); } } b++; }

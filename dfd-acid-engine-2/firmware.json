@@ -1,0 +1,8 @@
+{
+  "name": "DFD ACID ENGINE 2",
+  "version": "1.0.0",
+  "author": "Polaris Sound Lab",
+  "description": "Two mono synths whose lines answer each other, on a planet your notes hit: 10 styles, 24 sounds, IN 1 through the filter, MIDI and CV out",
+  "license": "GPL-3.0-or-later",
+  "stage": { "w": 960, "h": 540 }
+}
