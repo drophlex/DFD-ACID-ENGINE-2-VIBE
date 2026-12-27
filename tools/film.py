@@ -13,31 +13,42 @@ def drag(t, x0, y0, x1, y1, d):
     stage(t, 0, x0, y0); n = int(d * 30)
     for i in range(1, n + 1): u = i / n; u = u * u * (3 - 2 * u); stage(t + i / 30, 1, int(x0 + (x1 - x0) * u), int(y0 + (y1 - y0) * u))
     stage(t + d + .05, 2, x1, y1)
-bar = 60 / 128 * 4; T0 = 2.6; at = lambda b: T0 + b * bar
-# (start, end, view, headline, line)
-SC = []
+sys.path.insert(0, 'tools'); import lines, os, struct
+SEED = 957; os.makedirs(f'{B}/start', exist_ok=True)
+lines.write(f'{B}/start', open('tools/params.bin', 'rb').read(), SEED, (3, 12), {17 + 11: .16})   # eight hand-written patterns to start from; a touch of echo on A
+SNDS = [3, 12]
+def sound(t, a=None, b=None):   # A picks the voice, B its sound (PLAY page)
+    for v, n in ((1, b), (0, a)):
+        if n is not None: ev.append([t, 4, 4, 0, 1 if v else -1]); ev.append([t + .004, 4, 5, 0, n - SNDS[v]]); SNDS[v] = n; t += .01
+def level(t, a, b): ev.extend([[t, 10, 31, 0, a], [t, 10, 33 + 31, 0, b]])
+def pattern(t, i): stage(t, 0, 760 + i * 25, 512); stage(t + .08, 2, 760 + i * 25, 512)   # the eight letters under the planet
+T0 = 2.6; SC = []; T = [T0, 128, 0]   # the clock: where the count starts, the tempo, the bar there
+def at(b): return T[0] + (b - T[2]) * 240 / T[1]
+def tempo(b, bpm): t = at(b); T[:] = [t, bpm, b]
 def scene(b0, b1, view, head, line=''): SC.append((0 if b0 == 0 else at(b0), at(b1), view, head, line))
 press(T0, 'PLAY')
-scene(0, 5, 'stage', '', '')
-scene(5, 9, 'stage', 'Every note hits the planet', 'Accents are big rocks. Higher notes land higher.'); drag(at(5), 420, 160, 660, 110, bar * 1.6); drag(at(7), 660, 110, 470, 140, bar * 1.6)
-scene(9, 13, 'stage', 'Two voices, one answer', 'ANSWER: voice B plays where voice A is silent.'); stage(at(9), 0, 400, 515); stage(at(9) + .1, 2, 400, 515); stage(at(11), 0, 400, 515); stage(at(11) + .1, 2, 400, 515)
-scene(13, 19, 'stage', 'Ten styles, one tap each', 'Each brings its sounds, its tempo and its groove.')
-stage(at(13), 0, 410, 460); stage(at(13) + .1, 2, 410, 460); T1 = at(13); b2 = 60 / 122 * 4; at2 = lambda b: T1 + b * b2
-stage(at2(3), 0, 505, 460); stage(at2(3) + .1, 2, 505, 460); T2 = at2(3); b3 = 60 / 127 * 4; at3 = lambda b: T2 + b * b3
-SC[-1] = (at(13), at3(3), 'stage', SC[-1][3], SC[-1][4])
-def s3(b0, b1, view, head, line=''): SC.append((at3(b0), at3(b1), view, head, line))
-s3(3, 9, 'screen', 'The sequencer, no pads needed', 'K6. A picks the step, B its note, DATA pressed switches it.')
-press(at3(3) - .02, 'K6'); turn(at3(3) + .4, 4, 4, .12); turn(at3(4) - .2, 5, 5, .12); turn(at3(5), 4, 2, .14); press(at3(5) + .6, 'DATA'); turn(at3(5) + 1, 5, -4, .1); press(at3(6) + .3, 'F1'); turn(at3(7), 3, 2, .3); press(at3(8), 'F2')
-s3(9, 13, 'screen', 'Sound under your hands', 'SHIFT + A and B: cutoff and resonance, on every page.')
-press(at3(9) - .02, 'K2'); ev.append([at3(9) + .2, 3, F['SHIFT'], 1, 0]); turn(at3(9) + .4, 4, 26, .06); turn(at3(10) + .6, 5, 20, .05); turn(at3(11) + .4, 4, -18, .06); ev.append([at3(12) + .4, 3, F['SHIFT'], 0, 0]); turn(at3(12) + .5, 5, 1)
-s3(13, 16, 'screen', 'Hold DUB', 'The voice falls into the echo for as long as you hold.')
-press(at3(13) - .02, 'K5'); turn(at3(13) + .1, 5, 0); press(at3(13) + .7, 'F2', .9); press(at3(14) + .9, 'F3', 1.0)
-s3(16, 20, 'screen', 'Eight patterns, one song', 'K6 again. DATA picks the pattern, ADD puts it in the row.')
-press(at3(16) - .5, 'K6'); press(at3(16) - .3, 'K6')
-for i, d in enumerate((0, 2, 0, 1)): t = at3(16) + .3 + i * .8; turn(t, 6, d); press(t + .35, 'F1')
-s3(20, 26, 'stage', 'Your track joins in', 'IN 1 ducks both voices or plays through the filter. MIDI, CV and gate go out.')
-press(at3(20) - .1, 'RETURN'); stage(at3(20) + .1, 0, 230, 460); stage(at3(20) + .2, 2, 230, 460); drag(at3(21), 440, 180, 620, 90, bar * 2); drag(at3(24), 620, 90, 520, 120, bar)
-END = at3(26); SC.append((END, END + 5.5, 'end', '', '')); press(END - .02, 'PLAY'); TOTAL = END + 5.5
+scene(0, 4, 'stage', ''); scene(4, 8, 'stage', 'Every note hits the planet', 'Accents are big rocks. Higher notes land higher.')
+drag(at(3), 420, 160, 560, 120, 240 / 128); drag(at(4) + .1, 560, 120, 640, 70, 240 / 128 * 2.5); drag(at(7), 640, 70, 470, 150, 240 / 128 * .9)
+pattern(at(3) + .3, 1); sound(at(4) - .03, 0, 17); pattern(at(7) + .3, 6)                                                      # G: A asks, B replies
+scene(8, 12, 'stage', 'Two voices, one conversation', 'Voice B plays where voice A is silent. ANSWER writes it for you.'); sound(at(8) - .03, 0, 13); pattern(at(11) + .3, 2)
+scene(12, 16, 'stage', 'Eight patterns, one song', 'Up to four bars each, two lines, any length. Chain them.'); sound(at(12) - .03, 6, 13); level(at(12) - .01, .42, .45); drag(at(13), 400, 150, 500, 130, 240 / 128 * 2.6)
+scene(16, 22, 'stage', 'Ten styles, one tap each', 'Each brings its sounds, its tempo and its groove.')
+pattern(at(16) - 2, 7); stage(at(16) - .012, 0, 410, 460); stage(at(16) + .1, 2, 410, 460); tempo(16, 122); stage(at(19) - .012, 0, 505, 460); stage(at(19) + .1, 2, 505, 460); tempo(19, 127)
+SNDS[:] = [7, 11]; pattern(at(21) + .1, 3); sound(at(22) - .03, 1, 12)
+scene(22, 30, 'screen', 'The sequencer, no pads needed', 'K6. A picks the step, B its note, DATA pressed switches it.')
+press(at(22) + .1, 'K6'); turn(at(23) + .3, 4, 4, .12); turn(at(24), 5, 4, .12); turn(at(25), 4, 2, .14); press(at(25) + .7, 'DATA'); turn(at(26), 5, -5, .1); press(at(27), 'F1'); turn(at(28), 3, 1, .3); press(at(29), 'F2')
+pattern(at(29) + .4, 5)
+scene(30, 38, 'screen', 'Sound under your hands', 'SHIFT + A and B: cutoff and resonance, on every page.')
+press(at(30) - .25, 'K2'); ev.append([at(30) - .05, 4, 4, 0, 0]); sound2 = [at(30) - .02, 4, 5, 0, 4 - 1]; ev.append(sound2); SNDS[0] = 4
+ev.append([at(30) + .3, 3, F['SHIFT'], 1, 0]); turn(at(31), 4, 24, .16); turn(at(32), 5, 14, .1); turn(at(34), 4, -20, .09); turn(at(35) + .3, 4, 30, .1); turn(at(37), 5, -12, .06); ev.append([at(37) + 1.2, 3, F['SHIFT'], 0, 0])
+pattern(at(37) + .3, 4)
+scene(38, 42, 'screen', 'Hold DUB', 'The voice falls into the echo for as long as you hold.')
+press(at(38) - .1, 'RETURN'); sound(at(38) - .03, 9, 16); press(at(38) + .05, 'K5'); press(at(39), 'F3', 1.0); press(at(40) + .2, 'F2', .8); press(at(41), 'F3', 1.6)
+pattern(at(41) + .8, 2)
+scene(42, 50, 'stage', 'Your track joins in', 'IN 1 ducks both voices or plays through the filter. MIDI, CV and gate go out.')
+press(at(42) - .12, 'RETURN'); sound(at(42) - .05, 6, 13); level(at(42) - .03, .42, .45); drag(at(44), 380, 180, 560, 90, 240 / 127 * 3)
+pattern(at(45) + .4, 0); sound(at(46) - .03, 3, 12); drag(at(46) + .2, 480, 170, 640, 60, 240 / 127 * 3)
+END = at(50); SC.append((END, END + 5, 'end', '', '')); press(END - .02, 'PLAY'); TOTAL = END + 5
 json.dump(dict(seconds=TOTAL, events=ev), open(f'{B}/film.json', 'w'))
 subprocess.run(['node', 'tools/film.mjs', WASM, f'{B}/film.json', B], check=True)
 W, H = 1920, 1080; ORA, INK, PAP, NIG, DIM = (1, .239, 0), (.078, .082, .086), (.933,) * 3, (.043, .047, .051), (.36, .385, .405)
@@ -80,7 +91,7 @@ def p_end(c):
 P = [None if s[2] == 'stage' and not s[3] else p_stage(s[3], s[4]) if s[2] == 'stage' else surf(p_end) if s[2] == 'end' else p_screen(s[3], s[4]) for s in SC]
 a, b = cv2.VideoCapture(f'{B}/screen.mkv'), cv2.VideoCapture(f'{B}/stage.mkv')
 norm = 'loudnorm=I=-14:TP=-1:LRA=11'
-out = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', f'{B}/audio.f32', '-af', f'{norm},afade=t=out:st={TOTAL-1.5}:d=1.5,aresample=48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', 'docs/video/DFD-ACID-ENGINE-2-VIBE.mp4'], stdin=subprocess.PIPE)
+out = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', f'{B}/audio.f32', '-af', f'{norm},afade=t=out:st={TOTAL-1.5}:d=1.5,aresample=48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', 'docs/video/DFD-ACID-ENGINE-2-VIBE.mp4'], stdin=subprocess.PIPE)
 k = 0
 for f in range(int(TOTAL * 30)):
     t = f / 30; oa, fa = a.read(); ob, fb = b.read()
